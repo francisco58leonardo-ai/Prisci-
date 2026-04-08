@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Prisci - Aprende e Ganha 💸</title>
+  <meta name="google-site-verification" id="verificacao" content="SEU-CODIGO-AQUI">
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg,#6a0dad,#b23fff);
+      color: white;
+    }
+    .container { max-width: 1200px; margin: auto; padding: 50px 20px; text-align: center; }
+    h1 { font-size: 2.8em; text-shadow: 2px 2px 5px black; }
+    p { font-size: 1.2em; text-shadow: 1px 1px 3px black; }
+    .search-box { margin: 30px 0; }
+    input[type="text"] { padding: 10px; width: 300px; max-width: 80%; border-radius: 5px; border: none; margin-right: 10px; font-size: 1em; }
+    button { padding: 10px 15px; border-radius: 5px; border: none; background-color: #fff; color: #6a0dad; font-weight: bold; cursor: pointer; font-size: 1em; }
+    button:hover { background-color: #eee; }
+    .card { background-color: rgba(0,0,0,0.5); margin: 20px auto; padding: 20px; border-radius: 10px; max-width: 600px; text-align: left; transition: transform 0.2s; }
+    .card:hover { transform: scale(1.02); }
+    #resultado p { background-color: rgba(0,0,0,0.7); padding: 10px; border-radius: 5px; margin: 10px auto; max-width: 600px; }
+    .anuncio { background-color: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; margin: 20px auto; max-width: 600px; text-align: center; font-weight: bold; }
+    .lang-select { margin: 20px; padding: 10px; border-radius: 5px; border: none; font-size: 1em; cursor: pointer; }
+    @media (max-width: 768px) {
+      h1 { font-size: 2em; }
+      p { font-size: 1em; }
+      input[type="text"] { width: 70%; margin-bottom: 10px; }
+      button { width: 50%; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1 id="titulo">Prisci 💜</h1>
+    <p id="descricao">Aprende, faz tarefas e ganha dinheiro online!</p>
+
+    <!-- Seletor de línguas -->
+    <select class="lang-select" onchange="mudarLingua(this.value)">
+      <option value="pt">Português</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+      <option value="es">Español</option>
+      <option value="de">Deutsch</option>
+    </select>
+
+    <!-- Pesquisa -->
+    <div class="search-box">
+      <input type="text" id="pesquisa" placeholder="Pesquisar...">
+      <button onclick="buscar()">Buscar</button>
+    </div>
+    <div id="resultado"></div>
+    <hr>
+
+    <!-- Anúncios -->
+    <div class="anuncio" id="anuncio1">🅰️ Anúncio 1</div>
+    <div class="anuncio" id="anuncio2">🅰️ Anúncio 2</div>
+
+    <!-- Conteúdo -->
+    <div class="card conteudo" data-page="ganhar" id="ganhar">Ganhar dinheiro com Temu, Freecash, Payeer</div>
+    <div class="card conteudo" data-page="quimica" id="quimica">Aprender Química: tabela periódica, reações e exercícios</div>
+    <div class="card conteudo" data-page="matematica" id="matematica">Aprender Matemática: álgebra, geometria, fórmulas</div>
+    <div class="card conteudo" data-page="word" id="word">Fazer tarefas no Word: atalhos, templates e formatação</div>
+  </div>
+
+  <script>
+    // Conteúdo multilíngue
+    const traducoes = {
+      "pt": {
+        titulo: "Prisci 💜",
+        descricao: "Aprende, faz tarefas e ganha dinheiro online!",
+        ganhar: "Ganhar dinheiro com Temu, Freecash, Payeer",
+        quimica: "Aprender Química: tabela periódica, reações e exercícios",
+        matematica: "Aprender Matemática: álgebra, geometria, fórmulas",
+        word: "Fazer tarefas no Word: atalhos, templates e formatação",
+        anuncio1: "🅰️ Anúncio 1",
+        anuncio2: "🅰️ Anúncio 2"
+      },
+      "en": {
+        titulo: "Prisci 💜",
+        descricao: "Learn, do tasks, and earn money online!",
+        ganhar: "Earn money with Temu, Freecash, Payeer",
+        quimica: "Learn Chemistry: periodic table, reactions, exercises",
+        matematica: "Learn Math: algebra, geometry, formulas",
+        word: "Do tasks in Word: shortcuts, templates, formatting",
+        anuncio1: "🅰️ Ad 1",
+        anuncio2: "🅰️ Ad 2"
+      },
+      "fr": {
+        titulo: "Prisci 💜",
+        descricao: "Apprends, fais des tâches et gagne de l'argent en ligne!",
+        ganhar: "Gagner de l'argent avec Temu, Freecash, Payeer",
+        quimica: "Apprendre la Chimie: tableau périodique, réactions, exercices",
+        matematica: "Apprendre les Maths: algèbre, géométrie, formules",
+        word: "Faire des tâches dans Word: raccourcis, modèles, formatage",
+        anuncio1: "🅰️ Annonce 1",
+        anuncio2: "🅰️ Annonce 2"
+      },
+      "es": {
+        titulo: "Prisci 💜",
+        descricao: "Aprende, haz tareas y gana dinero en línea!",
+        ganhar: "Ganar dinero con Temu, Freecash, Payeer",
+        quimica: "Aprender Química: tabla periódica, reacciones, ejercicios",
+        matematica: "Aprender Matemáticas: álgebra, geometría, fórmulas",
+        word: "Hacer tareas en Word: atajos, plantillas, formato",
+        anuncio1: "🅰️ Anuncio 1",
+        anuncio2: "🅰️ Anuncio 2"
+      },
+      "de": {
+        titulo: "Prisci 💜",
+        descricao: "Lerne, erledige Aufgaben und verdiene online Geld!",
+        ganhar: "Geld verdienen mit Temu, Freecash, Payeer",
+        quimica: "Chemie lernen: Periodensystem, Reaktionen, Übungen",
+        matematica: "Mathematik lernen: Algebra, Geometrie, Formeln",
+        word: "Aufgaben in Word erledigen: Shortcuts, Vorlagen, Formatierung",
+        anuncio1: "🅰️ Anzeige 1",
+        anuncio2: "🅰️ Anzeige 2"
+      }
+    };
+
+    function mudarLingua(lang) {
+      document.getElementById("titulo").innerText = traducoes[lang].titulo;
+      document.getElementById("descricao").innerText = traducoes[lang].descricao;
+      document.getElementById("ganhar").innerText = traducoes[lang].ganhar;
+      document.getElementById("quimica").innerText = traducoes[lang].quimica;
+      document.getElementById("matematica").innerText = traducoes[lang].matematica;
+      document.getElementById("word").innerText = traducoes[lang].word;
+      document.getElementById("anuncio1").innerText = traducoes[lang].anuncio1;
+      document.getElementById("anuncio2").innerText = traducoes[lang].anuncio2;
+    }
+
+    // Pesquisa interna
+    function buscar() {
+      let texto = document.getElementById("pesquisa").value.toLowerCase();
+      let conteudos = document.getElementsByClassName("conteudo");
+      let resultado = document.getElementById("resultado");
+
+      resultado.innerHTML = "";
+      let encontrou = false;
+
+      for (let i = 0; i < conteudos.length; i++) {
+        let item = conteudos[i].innerText.toLowerCase();
+        let pagina = conteudos[i].getAttribute("data-page");
+
+        if (item.includes(texto)) {
+          resultado.innerHTML += `<p>${conteudos[i].innerText} (Seção: ${pagina})</p>`;
+          encontrou = true;
+        }
+      }
+
+      if (!encontrou) resultado.innerHTML = "<p>Nada encontrado 😢</p>";
+    }
+
+    // Meta tag Google dinâmica
+    function mudarCodigoGoogle(novoCodigo) {
+      document.getElementById("verificacao").setAttribute("content", novoCodigo);
+      console.log("Meta tag alterada para: " + novoCodigo);
+    }
+
+    setTimeout(() => { mudarCodigoGoogle("PRISCI2026CODE"); }, 2000);
+  </script>
+</body>
+</html>
